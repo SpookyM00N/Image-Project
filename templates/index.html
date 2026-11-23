@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <h1 class="site-title">Untitled</h1>
+    </header>
+
+    <main class="editor">
+        <div class="workspace">
+            <section class="canvas-area">
+                <div id="placeholder" class="placeholder">
+		    <span class="placeholder-icon" aria-hidden="true">&#xF03E;</span>
+                    <p class="placeholder-text">Image Preview will appear Here</p>
+                    <label for="image-input" class="upload-button">Upload Image</label>
+                </div>
+
+                <img id="preview" alt="Selected image preview">
+            </section>
+
+            <aside class="tools-panel" aria-label="Editing options">
+                <!-- Editing options will go here -->
+            </aside>
+        </div>
+
+        <input type="file" id="image-input" class="visually-hidden" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif">
+
+        <p id="status" class="status"></p>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
