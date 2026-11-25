@@ -20,7 +20,13 @@
                     <label for="image-input" class="upload-button">Upload Image</label>
                 </div>
 
-                <img id="preview" alt="Selected image preview">
+                <img id="preview" alt="Selected image preview" draggable="false">
+
+		<div class="zoom-controls">
+		<button type="button" id="zoom-in" class="zoom-button" aria-label="Zoom in" disabled>&#xEB81;</button>
+		<button type="button" id="zoom-out" class="zoom-button" aria-label="Zoom out" disabled>&#xEB82;</button>
+		</div>
+
             </section>
 
             <aside class="tools-panel" aria-label="Editing options">
