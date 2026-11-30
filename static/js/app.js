@@ -219,7 +219,7 @@ preview.addEventListener("load", () => {
     setStatus(`Loaded image (${w}×${h}).`);
 
     if (w * h > LARGE_IMAGE_PIXELS) {
-        alert(`This image is ${w}×${h}. Editing may be slow.`);
+        setStatus(`This image is ${w}×${h}. Editing may be slow.`);
     }
 });
 
@@ -253,4 +253,5 @@ function activateTab(selectedTab) {
 tabs.forEach((tab) => {
     tab.addEventListener("click", () => activateTab(tab));
 });
+
 

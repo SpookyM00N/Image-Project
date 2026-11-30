@@ -61,7 +61,7 @@ body {
     position: relative;
     z-index: 1;
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     align-items: center;
     padding: 0.75rem 1.5rem;
     background: var(--mantle);
@@ -72,7 +72,11 @@ body {
     margin: 0;
     font-size: 1.5rem;
     font-weight: 600;
-    color: var(--text);
+    color: var(--mauve); /* fallback for browsers without background-clip: text */
+    background: linear-gradient(90deg, var(--mauve), var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 /* Main content area */
