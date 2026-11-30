@@ -1,44 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Untitled</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-    <header class="site-header">
-        <h1 class="site-title">Untitled</h1>
-    </header>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Untitled</title>
+		<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+	</head>
+	<body>
+		<header class="site-header">
+			<h1 class="site-title">Untitled</h1>
+		</header>
 
-    <main class="editor">
-        <div class="workspace">
-            <section class="canvas-area">
-                <div id="placeholder" class="placeholder">
-		    <span class="placeholder-icon" aria-hidden="true">&#xF03E;</span>
-                    <p class="placeholder-text">Image Preview will appear Here</p>
-                    <label for="image-input" class="upload-button">Upload Image</label>
-                </div>
+		<main class="editor">
+			<div class="workspace">
+				<section class="canvas-area">
+					<div id="placeholder" class="placeholder">
+						<span class="placeholder-icon" aria-hidden="true">&#xF03E;</span>
+						<p class="placeholder-text">Image Preview will appear Here</p>
+						<label for="image-input" class="upload-button">Upload Image</label>
+					</div>
 
-                <img id="preview" alt="Selected image preview" draggable="false">
+					<img id="preview" alt="Selected image preview" draggable="false">
 
-		<div class="zoom-controls">
-		<button type="button" id="zoom-in" class="zoom-button" aria-label="Zoom in" disabled>&#xEB81;</button>
-		<button type="button" id="zoom-out" class="zoom-button" aria-label="Zoom out" disabled>&#xEB82;</button>
-		</div>
+					<div class="zoom-controls">
+						<button type="button" id="zoom-in" class="zoom-button" aria-label="Zoom in" disabled>&#xEB81;</button>
+						<button type="button" id="zoom-out" class="zoom-button" aria-label="Zoom out" disabled>&#xEB82;</button>
+					</div>
 
-            </section>
+				</section>
 
-            <aside class="tools-panel" aria-label="Editing options">
-                <!-- Editing options will go here -->
-            </aside>
-        </div>
+				<aside class="tools-panel">
+					<nav class="tab-bar" role="tablist" aria-label="Tools">
+						<button class="tab is-active" id="tab-edit" role="tab" type="button"
+												       aria-selected="true" aria-controls="panel-edit" data-tab="edit">
+							<span class="tab-icon" aria-hidden="true">&#xF040;</span>
+							<span class="tab-label">Edit</span>
+						</button>
+						<button class="tab" id="tab-share" role="tab" type="button"
+											      aria-selected="false" aria-controls="panel-share" tabindex="-1" data-tab="share">
+							<span class="tab-icon" aria-hidden="true">&#xF1E0;</span>
+							<span class="tab-label">Share</span>
+						</button>
+					</nav>
 
-        <input type="file" id="image-input" class="visually-hidden" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif">
+					<section class="tab-panel" id="panel-edit" role="tabpanel" aria-labelledby="tab-edit">
+						<p class="panel-placeholder">Editing options will appear here.</p>
+					</section>
 
-        <p id="status" class="status"></p>
-    </main>
+					<section class="tab-panel" id="panel-share" role="tabpanel" aria-labelledby="tab-share" hidden>
+						<p class="panel-placeholder">Sharing options will appear here.</p>
+					</section>
+				</aside>
+			</div>
 
-    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
-</body>
+			<input type="file" id="image-input" class="visually-hidden" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif">
+
+			<p id="status" class="status"></p>
+		</main>
+
+		<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+	</body>
 </html>

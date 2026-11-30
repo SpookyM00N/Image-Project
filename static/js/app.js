@@ -234,3 +234,23 @@ preview.addEventListener("error", () => {
 // Set the initial state of the zoom buttons
 updateControls();
 
+// Tools panel tabs
+const tabs = document.querySelectorAll(".tab-bar .tab");
+
+function activateTab(selectedTab) {
+    tabs.forEach((tab) => {
+        const isSelected = tab === selectedTab;
+        const panel = document.getElementById(tab.getAttribute("aria-controls"));
+
+        tab.classList.toggle("is-active", isSelected);
+        tab.setAttribute("aria-selected", String(isSelected));
+        tab.tabIndex = isSelected ? 0 : -1;
+        panel.hidden = !isSelected;
+    });
+    selectedTab.focus();
+}
+
+tabs.forEach((tab) => {
+    tab.addEventListener("click", () => activateTab(tab));
+});
+

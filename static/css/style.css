@@ -252,3 +252,68 @@ body {
     }
 }
 
+/* Tools panel tab bar */
+.tab-bar {
+    display: flex;
+    padding: 0;
+    background: var(--mantle);
+}
+
+.tab {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 0;
+    background: transparent;
+    border: none;
+    color: var(--overlay0);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+/* Underline indicator, scaled in and out for the active state */
+.tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.25rem;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--mauve);
+    transform: scaleX(0);
+    transform-origin: center;
+}
+
+.tab:hover {
+    color: var(--subtext0);
+}
+
+.tab:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+}
+
+.tab.is-active {
+    color: var(--mauve);
+}
+
+.tab.is-active::after {
+    transform: scaleX(1);
+}
+
+.tab-icon {
+    font-family: "Propo Nerd Font", sans-serif;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
