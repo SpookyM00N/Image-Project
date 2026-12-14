@@ -1,0 +1,203 @@
+/* Loaded after style.css. Styles for the editing tools added on top of the base layout. */
+
+/* The preview is a <canvas> now (no src attribute), so the old ":not([src])" rule must not hide it.
+   You can delete that rule from style.css; these two lines keep things working either way. */
+#preview:not([src]) { display: block; }
+#preview[hidden] { display: none; }
+
+/* Header: title on the left, save button on the right */
+.site-header { justify-content: space-between; }
+
+.save-button,
+.tool-button {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--surface1);
+    border-radius: 0.5rem;
+    background: var(--surface0);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.save-button:hover:not(:disabled),
+.tool-button:hover:not(:disabled) {
+    background: var(--surface1);
+    border-color: var(--surface2);
+}
+
+.save-button:disabled,
+.tool-button:disabled {
+    color: var(--overlay0);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.save-button,
+.tool-button.is-primary {
+    border-color: transparent;
+    background: var(--mauve);
+    color: var(--crust);
+    font-weight: 600;
+}
+
+.save-button:hover:not(:disabled),
+.tool-button.is-primary:hover:not(:disabled) {
+    background: var(--lavender);
+    border-color: transparent;
+}
+
+/* Crop frame drawn above the image; clicks pass through to the canvas area */
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Undo and redo, top-left of the canvas (the zoom buttons sit top-right) */
+.history-controls {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 2;
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Cursors per mode. Pan states come last so they win while Space is held or a pan drag runs. */
+.canvas-area[data-mode="draw"] { cursor: crosshair; }
+.canvas-area[data-mode="draw"].is-pannable { cursor: grab; }
+.canvas-area[data-mode].is-panning { cursor: grabbing; }
+
+/* Tool sections in the Edit tab */
+.control-group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.control-group:disabled { opacity: 0.5; }
+
+.tool {
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--surface0);
+    border-radius: 0.5rem;
+    background: var(--base);
+}
+
+.tool > summary {
+    padding: 0.65rem 0.8rem;
+    color: var(--subtext0);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tool[open] > summary { color: var(--mauve); }
+
+.tool-body {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.25rem 0.8rem 0.8rem;
+}
+
+#panel-share .tool-body { padding: 0.5rem 0; }
+
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.hint {
+    margin: 0;
+    color: var(--overlay0);
+    font-size: 0.8rem;
+}
+
+/* Form controls */
+.field {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+}
+
+.field[hidden] { display: none; }
+
+.field select {
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--surface1);
+    border-radius: 0.5rem;
+    background: var(--surface0);
+    color: var(--text);
+    font: inherit;
+}
+
+input[type="range"] { accent-color: var(--mauve); }
+
+#mark-color {
+    width: 100%;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid var(--surface1);
+    border-radius: 0.5rem;
+    background: none;
+    cursor: pointer;
+}
+
+.slider-list {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.slider-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.15rem 0.5rem;
+    font-size: 0.85rem;
+}
+
+.slider-row output {
+    color: var(--subtext0);
+    font-variant-numeric: tabular-nums;
+}
+
+.slider-row input { grid-column: 1 / -1; }
+
+/* Marking tool picker: radio buttons that look like toggle buttons */
+.segmented {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.segmented label { position: relative; }
+
+.segmented input {
+    position: absolute;
+    opacity: 0;
+}
+
+.segmented span {
+    display: block;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--surface1);
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    text-align: center;
+    cursor: pointer;
+}
+
+.segmented input:checked + span {
+    border-color: var(--mauve);
+    color: var(--mauve);
+}
+
+.segmented input:focus-visible + span {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}

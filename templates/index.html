@@ -5,10 +5,12 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Illustra</title>
 		<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+		<link rel="stylesheet" href="{{ url_for('static', filename='css/editor.css') }}">
 	</head>
 	<body>
 		<header class="site-header">
 			<h1 class="site-title">Illustra</h1>
+			<button type="button" class="save-button js-save" disabled>Save image</button>
 		</header>
 
 		<main class="editor">
@@ -17,10 +19,16 @@
 					<div id="placeholder" class="placeholder">
 						<span class="placeholder-icon" aria-hidden="true">&#xF03E;</span>
 						<p class="placeholder-text">Image Preview will appear Here</p>
-						<label for="image-input" class="upload-button">Upload Image</label>
+						<button type="button" id="upload-button" class="upload-button">Upload Image</button>
 					</div>
 
-					<img id="preview" alt="Selected image preview" draggable="false">
+					<canvas id="preview" role="img" aria-label="Image preview" hidden></canvas>
+					<canvas id="overlay" class="overlay" aria-hidden="true"></canvas>
+
+					<div class="history-controls">
+						<button type="button" id="undo" class="zoom-button" aria-label="Undo" title="Undo (Ctrl+Z)" disabled>&#x21B6;</button>
+						<button type="button" id="redo" class="zoom-button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" disabled>&#x21B7;</button>
+					</div>
 
 					<div class="zoom-controls">
 						<button type="button" id="zoom-in" class="zoom-button" aria-label="Zoom in" disabled>&#xEB81;</button>
@@ -44,20 +52,110 @@
 					</nav>
 
 					<section class="tab-panel" id="panel-edit" role="tabpanel" aria-labelledby="tab-edit">
-						<p class="panel-placeholder">Editing options will appear here.</p>
+						<fieldset id="edit-controls" class="control-group" disabled>
+
+							<details class="tool" name="tool" data-mode="pan" open>
+								<summary>Adjust</summary>
+								<div class="tool-body">
+									<div id="adjust-sliders" class="slider-list"></div>
+									<p class="hint">Double-click a slider to reset it.</p>
+									<button type="button" class="tool-button" data-action="reset-adjustments">Reset adjustments</button>
+								</div>
+							</details>
+
+							<details class="tool" name="tool" data-mode="pan">
+								<summary>Rotate and flip</summary>
+								<div class="tool-body button-grid">
+									<button type="button" class="tool-button" data-action="rotate-left">&#x21BA; Rotate left</button>
+									<button type="button" class="tool-button" data-action="rotate-right">&#x21BB; Rotate right</button>
+									<button type="button" class="tool-button" data-action="flip-h">&#x21C6; Flip horizontal</button>
+									<button type="button" class="tool-button" data-action="flip-v">&#x21C5; Flip vertical</button>
+								</div>
+							</details>
+
+							<details class="tool" name="tool" data-mode="crop">
+								<summary>Crop</summary>
+								<div class="tool-body">
+									<label class="field">
+										<span>Aspect ratio</span>
+										<select id="crop-aspect">
+											<option value="free">Free</option>
+											<option value="original">Original</option>
+											<option value="1:1">1:1</option>
+											<option value="4:3">4:3</option>
+											<option value="3:2">3:2</option>
+											<option value="16:9">16:9</option>
+										</select>
+									</label>
+									<p class="hint">Drag the edges or corners, or drag inside to move the frame. Hold Space to pan.</p>
+									<div class="button-grid">
+										<button type="button" class="tool-button is-primary" data-action="crop-apply">Apply crop</button>
+										<button type="button" class="tool-button" data-action="crop-reset">Reset frame</button>
+									</div>
+								</div>
+							</details>
+
+							<details class="tool" name="tool" data-mode="pan">
+								<summary>Upscale</summary>
+								<div class="tool-body">
+									<p class="hint">Doubles the width and height using Pillow on the server. Works on the current crop and rotation; filters and marks stay editable. Best for images up to about 3 megapixels (for example 2000×1500).</p>
+									<button type="button" class="tool-button is-primary" data-action="upscale">Upscale 2×</button>
+								</div>
+							</details>
+
+							<details class="tool" name="tool" data-mode="draw">
+								<summary>Mark</summary>
+								<div class="tool-body">
+									<div class="segmented" role="radiogroup" aria-label="Marking tool">
+										<label><input type="radio" name="mark-tool" value="pen" checked><span>Pen</span></label>
+										<label><input type="radio" name="mark-tool" value="highlighter"><span>Highlighter</span></label>
+										<label><input type="radio" name="mark-tool" value="rect"><span>Box</span></label>
+										<label><input type="radio" name="mark-tool" value="arrow"><span>Arrow</span></label>
+									</div>
+									<label class="field">
+										<span>Color</span>
+										<input type="color" id="mark-color" value="#f38ba8">
+									</label>
+									<label class="field">
+										<span>Size</span>
+										<input type="range" id="mark-size" min="1" max="40" value="6">
+									</label>
+									<p class="hint">Hold Space or use the middle mouse button to pan.</p>
+									<button type="button" class="tool-button" data-action="clear-marks">Clear all marks</button>
+								</div>
+							</details>
+
+						</fieldset>
 					</section>
 
 					<section class="tab-panel" id="panel-share" role="tabpanel" aria-labelledby="tab-share" hidden>
-						<p class="panel-placeholder">Sharing options will appear here.</p>
+						<fieldset id="export-controls" class="control-group" disabled>
+							<div class="tool-body">
+								<label class="field">
+									<span>Format</span>
+									<select id="export-format">
+										<option value="image/png">PNG (lossless)</option>
+										<option value="image/jpeg">JPEG</option>
+										<option value="image/webp">WebP</option>
+									</select>
+								</label>
+								<label class="field" id="quality-row" hidden>
+									<span>Quality</span>
+									<input type="range" id="export-quality" min="40" max="100" value="92">
+								</label>
+								<button type="button" class="tool-button is-primary js-save">Save image</button>
+								<p class="hint">Saves at the full resolution of your image, with all edits applied.</p>
+							</div>
+						</fieldset>
 					</section>
 				</aside>
 			</div>
 
-			<input type="file" id="image-input" class="visually-hidden" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif">
+			<input type="file" id="image-input" class="visually-hidden" tabindex="-1" accept="image/png,image/jpeg,image/webp,image/bmp,image/gif">
 
 			<p id="status" class="status"></p>
 		</main>
 
-		<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+		<script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
 	</body>
 </html>
