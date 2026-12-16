@@ -12,7 +12,7 @@ const MIN_CROP = 16; // smallest crop edge, in preview pixels
 const HANDLE_TOLERANCE = 12; // how close (screen pixels) the pointer must be to grab a crop edge
 const FILE_EXTENSIONS = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
 const UPSCALE_FACTOR = 2; // must match SCALE in app.py
-const MAX_UPSCALE_PIXELS = 4_000_000; // largest result the server accepts (MAX_OUTPUT_PIXELS in app.py)
+const MAX_UPSCALE_PIXELS = 12_000_000; // largest result the server accepts (MAX_OUTPUT_PIXELS in app.py)
 const CROP_CURSORS = {
     n: "ns-resize", s: "ns-resize", e: "ew-resize", w: "ew-resize",
     ne: "nesw-resize", sw: "nesw-resize", nw: "nwse-resize", se: "nwse-resize",
@@ -34,7 +34,9 @@ const panelEdit = document.getElementById("panel-edit");
 const editControls = document.getElementById("edit-controls");
 const exportControls = document.getElementById("export-controls");
 const slidersHost = document.getElementById("adjust-sliders");
-const aspectSelect = document.getElementById("crop-aspect");
+const aspectRadios = document.querySelectorAll('input[name="crop-aspect"]');
+const toolButtons = document.querySelectorAll(".tool-rail [data-tool]");
+const toolOptions = document.querySelectorAll(".tool-options");
 const markColor = document.getElementById("mark-color");
 const markSize = document.getElementById("mark-size");
 const formatSelect = document.getElementById("export-format");
@@ -183,7 +185,7 @@ function zoom(factor, anchorX = 0, anchorY = 0) {
 /* ---------- Crop ---------- */
 
 function aspectFromSelect() {
-    const value = aspectSelect.value;
+    const value = document.querySelector('input[name="crop-aspect"]:checked').value;
     if (value === "free") return null;
     if (value === "original") return preview.width / preview.height;
     const [a, b] = value.split(":").map(Number);
@@ -363,11 +365,29 @@ function setMode(next) {
     requestRender();
 }
 
-// The open section of the Edit tab decides the mode: Crop -> crop, Mark -> draw, others -> pan
-document.querySelectorAll("details.tool").forEach((section) => {
-    section.addEventListener("toggle", () => {
-        const open = document.querySelector("details.tool[open]");
-        setMode(open ? open.dataset.mode : "pan");
+// Show the options of one tool (or none) and switch the canvas mode to match:
+// Crop -> crop, Mark -> draw, every other tool -> pan
+function openTool(name) {
+    let active = null;
+
+    toolButtons.forEach((button) => {
+        const isActive = button.dataset.tool === name;
+        if (isActive) active = button;
+        button.classList.toggle("is-active", isActive);
+        button.setAttribute("aria-expanded", String(isActive));
+    });
+
+    toolOptions.forEach((section) => {
+        section.hidden = section.dataset.tool !== name;
+    });
+
+    setMode(active ? active.dataset.mode : "pan");
+}
+
+// Clicking the open tool again closes its options
+toolButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        openTool(button.classList.contains("is-active") ? null : button.dataset.tool);
     });
 });
 
@@ -438,7 +458,7 @@ redoButton.addEventListener("click", redo);
 
 /* ---------- Edit panel buttons ---------- */
 
-aspectSelect.addEventListener("change", resetCrop);
+aspectRadios.forEach((radio) => radio.addEventListener("change", resetCrop));
 
 panelEdit.addEventListener("click", (event) => {
     const action = event.target.closest("[data-action]")?.dataset.action;

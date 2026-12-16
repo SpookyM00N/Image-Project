@@ -4,6 +4,9 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Open-Editz</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
 		<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 		<link rel="stylesheet" href="{{ url_for('static', filename='css/editor.css') }}">
 	</head>
@@ -54,76 +57,119 @@
 					<section class="tab-panel" id="panel-edit" role="tabpanel" aria-labelledby="tab-edit">
 						<fieldset id="edit-controls" class="control-group" disabled>
 
-							<details class="tool" name="tool" data-mode="pan" open>
-								<summary>Adjust</summary>
-								<div class="tool-body">
-									<div id="adjust-sliders" class="slider-list"></div>
-									<p class="hint">Double-click a slider to reset it.</p>
-									<button type="button" class="tool-button" data-action="reset-adjustments">Reset adjustments</button>
-								</div>
-							</details>
+							<!-- The five tools. Clicking one opens its options below; clicking it again closes them. -->
+							<div class="tool-rail" role="toolbar" aria-label="Edit tools">
+								<button type="button" class="icon-button is-active" data-tool="adjust" data-mode="pan"
+									aria-label="Adjust" title="Adjust" aria-expanded="true" aria-controls="options-adjust">
+									<span class="material-symbols-outlined" aria-hidden="true">tune</span>
+								</button>
+								<button type="button" class="icon-button" data-tool="rotate" data-mode="pan"
+									aria-label="Rotate and flip" title="Rotate and flip" aria-expanded="false" aria-controls="options-rotate">
+									<span class="material-symbols-outlined" aria-hidden="true">rotate_right</span>
+								</button>
+								<button type="button" class="icon-button" data-tool="crop" data-mode="crop"
+									aria-label="Crop" title="Crop" aria-expanded="false" aria-controls="options-crop">
+									<span class="material-symbols-outlined" aria-hidden="true">crop</span>
+								</button>
+								<button type="button" class="icon-button" data-tool="upscale" data-mode="pan"
+									aria-label="Upscale" title="Upscale" aria-expanded="false" aria-controls="options-upscale">
+									<span class="material-symbols-outlined" aria-hidden="true">open_in_full</span>
+								</button>
+								<button type="button" class="icon-button" data-tool="mark" data-mode="draw"
+									aria-label="Mark" title="Mark" aria-expanded="false" aria-controls="options-mark">
+									<span class="material-symbols-outlined" aria-hidden="true">brush</span>
+								</button>
+							</div>
 
-							<details class="tool" name="tool" data-mode="pan">
-								<summary>Rotate and flip</summary>
-								<div class="tool-body button-grid">
-									<button type="button" class="tool-button" data-action="rotate-left">&#x21BA; Rotate left</button>
-									<button type="button" class="tool-button" data-action="rotate-right">&#x21BB; Rotate right</button>
-									<button type="button" class="tool-button" data-action="flip-h">&#x21C6; Flip horizontal</button>
-									<button type="button" class="tool-button" data-action="flip-v">&#x21C5; Flip vertical</button>
-								</div>
-							</details>
+							<section class="tool-options" id="options-adjust" data-tool="adjust" aria-label="Adjust">
+								<h2 class="options-title">Adjust</h2>
+								<div id="adjust-sliders" class="slider-list"></div>
+								<p class="hint">Double-click a slider to reset it.</p>
+								<button type="button" class="tool-button" data-action="reset-adjustments">
+									<span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>Reset adjustments
+								</button>
+							</section>
 
-							<details class="tool" name="tool" data-mode="crop">
-								<summary>Crop</summary>
-								<div class="tool-body">
-									<label class="field">
-										<span>Aspect ratio</span>
-										<select id="crop-aspect">
-											<option value="free">Free</option>
-											<option value="original">Original</option>
-											<option value="1:1">1:1</option>
-											<option value="4:3">4:3</option>
-											<option value="3:2">3:2</option>
-											<option value="16:9">16:9</option>
-										</select>
+							<section class="tool-options" id="options-rotate" data-tool="rotate" aria-label="Rotate and flip" hidden>
+								<h2 class="options-title">Rotate and flip</h2>
+								<div class="icon-row">
+									<button type="button" class="icon-button" data-action="rotate-left" aria-label="Rotate left" title="Rotate left">
+										<span class="material-symbols-outlined" aria-hidden="true">rotate_left</span>
+									</button>
+									<button type="button" class="icon-button" data-action="rotate-right" aria-label="Rotate right" title="Rotate right">
+										<span class="material-symbols-outlined" aria-hidden="true">rotate_right</span>
+									</button>
+									<button type="button" class="icon-button" data-action="flip-h" aria-label="Flip horizontal" title="Flip horizontal">
+										<span class="material-symbols-outlined" aria-hidden="true">flip</span>
+									</button>
+									<button type="button" class="icon-button" data-action="flip-v" aria-label="Flip vertical" title="Flip vertical">
+										<span class="material-symbols-outlined flip-vertical" aria-hidden="true">flip</span>
+									</button>
+								</div>
+							</section>
+
+							<section class="tool-options" id="options-crop" data-tool="crop" aria-label="Crop" hidden>
+								<h2 class="options-title">Crop</h2>
+								<div class="chip-grid" role="radiogroup" aria-label="Aspect ratio">
+									<label class="chip"><input type="radio" name="crop-aspect" value="free" checked><span>Free</span></label>
+									<label class="chip"><input type="radio" name="crop-aspect" value="original"><span>Original</span></label>
+									<label class="chip"><input type="radio" name="crop-aspect" value="1:1"><span>1:1</span></label>
+									<label class="chip"><input type="radio" name="crop-aspect" value="4:3"><span>4:3</span></label>
+									<label class="chip"><input type="radio" name="crop-aspect" value="3:2"><span>3:2</span></label>
+									<label class="chip"><input type="radio" name="crop-aspect" value="16:9"><span>16:9</span></label>
+								</div>
+								<p class="hint">Drag the edges or corners, or drag inside to move the frame. Hold Space to pan.</p>
+								<div class="action-row">
+									<button type="button" class="tool-button is-primary" data-action="crop-apply">
+										<span class="material-symbols-outlined" aria-hidden="true">check</span>Apply crop
+									</button>
+									<button type="button" class="tool-button" data-action="crop-reset">
+										<span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>Reset frame
+									</button>
+								</div>
+							</section>
+
+							<section class="tool-options" id="options-upscale" data-tool="upscale" aria-label="Upscale" hidden>
+								<h2 class="options-title">Upscale</h2>
+								<p class="hint">Doubles the width and height using Pillow on the server. Works on the current crop and rotation; filters and marks stay editable. Best for images up to about 3 megapixels (for example 2000×1500).</p>
+								<button type="button" class="tool-button is-primary" data-action="upscale">
+									<span class="material-symbols-outlined" aria-hidden="true">open_in_full</span>Upscale 2×
+								</button>
+							</section>
+
+							<section class="tool-options" id="options-mark" data-tool="mark" aria-label="Mark" hidden>
+								<h2 class="options-title">Mark</h2>
+								<div class="icon-row" role="radiogroup" aria-label="Marking tool">
+									<label class="icon-choice" title="Pen">
+										<input type="radio" name="mark-tool" value="pen" aria-label="Pen" checked>
+										<span class="icon-button"><span class="material-symbols-outlined" aria-hidden="true">edit</span></span>
 									</label>
-									<p class="hint">Drag the edges or corners, or drag inside to move the frame. Hold Space to pan.</p>
-									<div class="button-grid">
-										<button type="button" class="tool-button is-primary" data-action="crop-apply">Apply crop</button>
-										<button type="button" class="tool-button" data-action="crop-reset">Reset frame</button>
-									</div>
-								</div>
-							</details>
-
-							<details class="tool" name="tool" data-mode="pan">
-								<summary>Upscale</summary>
-								<div class="tool-body">
-									<p class="hint">Doubles the width and height using Pillow on the server. Works on the current crop and rotation; filters and marks stay editable. Best for images up to about 3 megapixels (for example 2000×1500).</p>
-									<button type="button" class="tool-button is-primary" data-action="upscale">Upscale 2×</button>
-								</div>
-							</details>
-
-							<details class="tool" name="tool" data-mode="draw">
-								<summary>Mark</summary>
-								<div class="tool-body">
-									<div class="segmented" role="radiogroup" aria-label="Marking tool">
-										<label><input type="radio" name="mark-tool" value="pen" checked><span>Pen</span></label>
-										<label><input type="radio" name="mark-tool" value="highlighter"><span>Highlighter</span></label>
-										<label><input type="radio" name="mark-tool" value="rect"><span>Box</span></label>
-										<label><input type="radio" name="mark-tool" value="arrow"><span>Arrow</span></label>
-									</div>
-									<label class="field">
-										<span>Color</span>
-										<input type="color" id="mark-color" value="#f38ba8">
+									<label class="icon-choice" title="Highlighter">
+										<input type="radio" name="mark-tool" value="highlighter" aria-label="Highlighter">
+										<span class="icon-button"><span class="material-symbols-outlined" aria-hidden="true">border_color</span></span>
 									</label>
-									<label class="field">
-										<span>Size</span>
-										<input type="range" id="mark-size" min="1" max="40" value="6">
+									<label class="icon-choice" title="Box">
+										<input type="radio" name="mark-tool" value="rect" aria-label="Box">
+										<span class="icon-button"><span class="material-symbols-outlined" aria-hidden="true">crop_square</span></span>
 									</label>
-									<p class="hint">Hold Space or use the middle mouse button to pan.</p>
-									<button type="button" class="tool-button" data-action="clear-marks">Clear all marks</button>
+									<label class="icon-choice" title="Arrow">
+										<input type="radio" name="mark-tool" value="arrow" aria-label="Arrow">
+										<span class="icon-button"><span class="material-symbols-outlined" aria-hidden="true">north_east</span></span>
+									</label>
 								</div>
-							</details>
+								<label class="field">
+									<span>Color</span>
+									<input type="color" id="mark-color" value="#f38ba8">
+								</label>
+								<label class="field">
+									<span>Size</span>
+									<input type="range" id="mark-size" min="1" max="40" value="6">
+								</label>
+								<p class="hint">Hold Space or use the middle mouse button to pan.</p>
+								<button type="button" class="tool-button" data-action="clear-marks">
+									<span class="material-symbols-outlined" aria-hidden="true">delete</span>Clear all marks
+								</button>
+							</section>
 
 						</fieldset>
 					</section>
@@ -143,7 +189,9 @@
 									<span>Quality</span>
 									<input type="range" id="export-quality" min="40" max="100" value="92">
 								</label>
-								<button type="button" class="tool-button is-primary js-save">Save image</button>
+								<button type="button" class="tool-button is-primary js-save">
+									<span class="material-symbols-outlined" aria-hidden="true">download</span>Save image
+								</button>
 								<p class="hint">Saves at the full resolution of your image, with all edits applied.</p>
 							</div>
 						</fieldset>

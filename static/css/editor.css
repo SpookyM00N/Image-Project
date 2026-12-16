@@ -8,8 +8,34 @@
 /* Header: title on the left, save button on the right */
 .site-header { justify-content: space-between; }
 
+/* Material Symbols icon font (the stylesheet is linked in index.html) */
+.material-symbols-outlined {
+    display: inline-block;
+    font-family: "Material Symbols Outlined";
+    font-size: 1.5rem;
+    font-style: normal;
+    font-weight: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    direction: ltr;
+    font-feature-settings: "liga";
+    -webkit-font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+}
+
+/* There is no vertical-flip icon, so the horizontal one is turned 90 degrees */
+.flip-vertical { transform: rotate(90deg); }
+
+/* Text buttons (header save, apply, reset...), with an optional leading icon */
 .save-button,
 .tool-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--surface1);
     border-radius: 0.5rem;
@@ -20,6 +46,8 @@
     cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease;
 }
+
+.tool-button .material-symbols-outlined { font-size: 1.25rem; }
 
 .save-button:hover:not(:disabled),
 .tool-button:hover:not(:disabled) {
@@ -73,7 +101,8 @@
 .canvas-area[data-mode="draw"].is-pannable { cursor: grab; }
 .canvas-area[data-mode].is-panning { cursor: grabbing; }
 
-/* Tool sections in the Edit tab */
+/* ---------- Edit tab ---------- */
+
 .control-group {
     min-width: 0;
     margin: 0;
@@ -83,31 +112,136 @@
 
 .control-group:disabled { opacity: 0.5; }
 
-.tool {
-    margin-bottom: 0.5rem;
-    border: 1px solid var(--surface0);
-    border-radius: 0.5rem;
-    background: var(--base);
+/* Round icon buttons, in the style of Material UI's IconButton */
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--subtext0);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.tool > summary {
-    padding: 0.65rem 0.8rem;
+.icon-button:hover:not(:disabled),
+.icon-choice:hover .icon-button {
+    background: rgba(205, 214, 244, 0.08);
+    color: var(--text);
+}
+
+/* Selected tool: tinted background and accent colour */
+.icon-button.is-active,
+.icon-choice input:checked + .icon-button {
+    background: rgba(203, 166, 247, 0.16);
+    color: var(--mauve);
+}
+
+/* The tab underline hangs below the tab bar, so leave room before the content */
+.tab-bar { margin-bottom: 1.25rem; }
+
+/* Row of the five tools at the top of the Edit tab */
+.tool-rail {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+    padding: 0.25rem;
+    background: var(--base);
+    border: 1px solid var(--surface0);
+    border-radius: 0.75rem;
+}
+
+/* Options of the selected tool, shown under the rail */
+.tool-options {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0 0.25rem;
+}
+
+/* display: grid would otherwise override the hidden attribute */
+.tool-options[hidden] { display: none; }
+
+.options-title {
+    margin: 0;
     color: var(--subtext0);
-    font-weight: 600;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Four equal columns with each icon centered, so rows of icons spread across the panel */
+.icon-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    padding: 0.25rem 0;
+}
+
+/* Radio buttons that look like icon buttons (used for the marking tools) */
+.icon-choice {
+    position: relative;
+    display: inline-block;
+}
+
+.icon-choice input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
     cursor: pointer;
 }
 
-.tool[open] > summary { color: var(--mauve); }
-
-.tool-body {
-    display: grid;
-    gap: 0.75rem;
-    padding: 0.25rem 0.8rem 0.8rem;
+.icon-choice input:focus-visible + .icon-button {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
 }
 
-#panel-share .tool-body { padding: 0.5rem 0; }
+/* Pill-shaped choice buttons (used for the crop aspect ratios) */
+.chip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
 
-.button-grid {
+.chip { position: relative; }
+
+.chip input {
+    position: absolute;
+    opacity: 0;
+}
+
+.chip span {
+    display: block;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid var(--surface1);
+    border-radius: 999px;
+    color: var(--subtext1);
+    font-size: 0.8rem;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover span { background: rgba(205, 214, 244, 0.08); }
+
+.chip input:checked + span {
+    border-color: var(--mauve);
+    background: rgba(203, 166, 247, 0.16);
+    color: var(--mauve);
+}
+
+.chip input:focus-visible + span {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.action-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.5rem;
@@ -119,7 +253,12 @@
     font-size: 0.8rem;
 }
 
-/* Form controls */
+/* Sliders and form controls */
+.tool-body {
+    display: grid;
+    gap: 0.75rem;
+}
+
 .field {
     display: grid;
     gap: 0.3rem;
@@ -167,37 +306,3 @@ input[type="range"] { accent-color: var(--mauve); }
 }
 
 .slider-row input { grid-column: 1 / -1; }
-
-/* Marking tool picker: radio buttons that look like toggle buttons */
-.segmented {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-}
-
-.segmented label { position: relative; }
-
-.segmented input {
-    position: absolute;
-    opacity: 0;
-}
-
-.segmented span {
-    display: block;
-    padding: 0.4rem 0.5rem;
-    border: 1px solid var(--surface1);
-    border-radius: 0.5rem;
-    font-size: 0.85rem;
-    text-align: center;
-    cursor: pointer;
-}
-
-.segmented input:checked + span {
-    border-color: var(--mauve);
-    color: var(--mauve);
-}
-
-.segmented input:focus-visible + span {
-    outline: 2px solid var(--blue);
-    outline-offset: 2px;
-}
