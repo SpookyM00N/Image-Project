@@ -12,7 +12,7 @@ const MIN_CROP = 16; // smallest crop edge, in preview pixels
 const HANDLE_TOLERANCE = 12; // how close (screen pixels) the pointer must be to grab a crop edge
 const FILE_EXTENSIONS = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp" };
 const UPSCALE_FACTOR = 2; // must match SCALE in app.py
-const MAX_UPSCALE_PIXELS = 12_000_000; // largest result the server accepts (MAX_OUTPUT_PIXELS in app.py)
+const MAX_UPSCALE_PIXELS = 4_000_000; // largest result the server accepts (MAX_OUTPUT_PIXELS in app.py)
 const CROP_CURSORS = {
     n: "ns-resize", s: "ns-resize", e: "ew-resize", w: "ew-resize",
     ne: "nesw-resize", sw: "nesw-resize", nw: "nwse-resize", se: "nwse-resize",

@@ -4,7 +4,7 @@ from flask import Flask, jsonify, render_template, request, send_file
 from PIL import Image, ImageFilter, UnidentifiedImageError
 
 SCALE = 2  # must match UPSCALE_FACTOR in static/js/app.js
-MAX_OUTPUT_PIXELS = 12_000_000  # must match MAX_UPSCALE_PIXELS in app.js (about a 3 MP input)
+MAX_OUTPUT_PIXELS = 4_000_000  # must match MAX_UPSCALE_PIXELS in app.js (about a 3 MP input)
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024  # reject uploads over 25 MB
