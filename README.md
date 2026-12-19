@@ -127,7 +127,3 @@ The live demo runs on [Render](https://render.com) as a Python web service conne
 - Text labels as a marking tool
 - Automated tests for the filter and crop maths
 - A swappable AI upscaling model behind the same endpoint
-
-## License
-
-Add a license of your choice (for example MIT) in a `LICENSE` file, and reference it here.
